@@ -1,0 +1,5 @@
+{"id": "E1", "type": "number", "text": "D1 只有 87 条标注样本", "source": "notes.md#L1", "quote": "D1 只有 87 条标注样本", "confidence": "high"}
+{"id": "E2", "type": "number", "text": "n=50 时 F1 = 0.62", "source": "notes.md#L2", "quote": "n=50 时 F1 = 0.62", "confidence": "high"}
+{"id": "E3", "type": "number", "text": "n=500 时 F1 = 0.81", "source": "notes.md#L2", "quote": "n=500 时 F1 = 0.81", "confidence": "high"}
+{"id": "E4", "type": "number", "text": "A 等报告 0.87", "source": "notes.md#L3", "quote": "在 D1 上报告 0.87", "confidence": "high"}
+{"id": "E5", "type": "number", "text": "本文方法在 D1 上达到 0.74", "source": "table1", "quote": "0.74", "confidence": "high"}
