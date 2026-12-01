@@ -1,0 +1,4 @@
+cid,contribution_text,method_locator,result_locator,number,evidence_id,scope_limit
+C1,"给出 n<100 的统一评测协议",§3.1,表 1,,E1,"n<=100"
+C2,"把 F1 提升到 0.74",§3.3,表 1 第 2 行,0.74,E5,"单数据集"
+C3,"给出 R2 失效边界",§4.2,图 3b,,E3,"线性化近似"
