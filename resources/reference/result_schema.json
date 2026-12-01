@@ -1,0 +1,56 @@
+{
+  "$id": "intro-related-work/result-v1",
+  "type": "object",
+  "required": ["case_id", "status", "artifacts", "sections", "citations", "checks",
+               "human_review", "uncertainty", "limitations", "change_log"],
+  "properties": {
+    "case_id": {"type": "string", "description": "原样来自 case.json，缺失时用 init_case.py 生成的哈希 id"},
+    "status": {"enum": ["complete", "partial", "failed"]},
+    "language": {"enum": ["zh", "en"]},
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "draft": {"type": "string"},
+        "evidence": {"type": "string"},
+        "citations": {"type": "string"},
+        "matrix": {"type": "string"},
+        "gap_chain": {"type": "string"},
+        "contributions": {"type": "string"},
+        "change_log": {"type": "string"}
+      }
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "background": {"type": "boolean"},
+        "related_work": {"type": "boolean"},
+        "gap": {"type": "boolean"},
+        "contributions": {"type": "boolean"}
+      }
+    },
+    "citations": {
+      "type": "object",
+      "properties": {
+        "total": {"type": "integer"},
+        "verified_from_source": {"type": "integer"},
+        "unverified": {"type": "integer"},
+        "missing_keys": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "uncited_comparisons": {"type": "array", "items": {"type": "string"}},
+        "untraced_numbers": {"type": "array", "items": {"type": "string"}},
+        "filler_hits": {"type": "array", "items": {"type": "string"}},
+        "gap_without_evidence": {"type": "array", "items": {"type": "string"}},
+        "contribution_without_locator": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "human_review": {"type": "array", "items": {"type": "string"},
+                     "description": "需要人工确认的事项，例如材料冲突、缺失文献、无法判断的空白"},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "change_log": {"type": "array", "items": {"type": "string"}}
+  }
+}
