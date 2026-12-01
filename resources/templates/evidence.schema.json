@@ -1,0 +1,10 @@
+{
+  "$comment": "One JSON object per line in evidence.jsonl. id must be unique; numbers must be recorded verbatim.",
+  "id": "E1",
+  "type": "fact | number | claim | citation | figure | table | term",
+  "text": "<=400 chars, the material fragment (paraphrase allowed here)",
+  "source": "paper.pdf#p.3 | notes.md#L12 | table1",
+  "quote": "verbatim quote from the material; required for type=number",
+  "confidence": "high | medium | low",
+  "note": "why it matters / where it is used in the draft"
+}
