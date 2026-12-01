@@ -1,0 +1,4 @@
+cid,contribution_text,method_locator,result_locator,number,evidence_id,scope_limit
+C1,"提出 claim-level attribution 流程：断言拆分为原子论断再逐条归因",§3.1 方法/图 2,表 1,,E12,"仅覆盖开放域问答，单跳证据"
+C2,"把 attribution precision 从 0.62 提升到 0.81",§3.3 归因校验,表 1,0.81,E9,"三个开放域 QA 数据集"
+C3,"把 unsupported claim rate 从 0.34 降到 0.19",§3.3 归因校验,表 1,0.19,E10,"上述数据集；答案 F1 下降 0.8 个点"
