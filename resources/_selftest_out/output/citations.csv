@@ -1,0 +1,3 @@
+key,authors,year,venue,title,source_locator,claim_one_line,route,data_eval,limitation,relation,verification
+a2020,"A, B",2020,"示例期刊","A method for X",notes.md#L3,"D1 上 0.87","R1","D1 / F1","假设噪声可忽略","本文含噪重测","from_bibliography"
+c2021,"C",2021,"示例期刊","Revisiting X",notes.md#L4,"高噪声不稳定","R2","加噪实验","未覆盖多模态","本文补多模态","from_bibliography"
