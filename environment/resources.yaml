@@ -1,0 +1,89 @@
+# Resource manifest — intro-related-work-writer
+#
+# Entry point declared by the platform. Every path below is relative to the
+# skill root. Versions are the ones the bundled run was verified against;
+# the scripts degrade gracefully when optional PDF tooling is absent.
+
+schema: resources/v1
+skill:
+  name: intro-related-work-writer
+  version: 1.0.0
+  entry: SKILL.md
+  license: MIT
+  languages: [zh, en]
+  disciplines: [any]
+
+runtime:
+  python: ">=3.9"
+  stdlib_only: true            # core pipeline needs no pip install
+  optional:
+    - name: pdftotext (poppler)
+      purpose: PDF text extraction (preferred)
+      required: false
+      fallback: pypdf, then PyPDF2, then marked "unavailable" in work/00_missing.md
+    - name: pypdf
+      version: ">=3.0"
+      purpose: PDF text extraction fallback
+      required: false
+  verified_against:
+    python: "3.12.14"
+    os: "Windows 11 / Linux (stdlib only)"
+
+entrypoints:
+  init: resources/scripts/init_case.py
+  lint: resources/scripts/lint_writing.py
+  result: resources/scripts/build_result.py
+  selftest: resources/scripts/selftest.py
+
+inputs:
+  required:
+    - path: /input/case.json        # case metadata; keys read as-is
+      kind: json
+    - path: /input/task.md          # genre, audience, language, length constraints
+      kind: markdown
+  optional:
+    - path: /input/**/*.pdf         # papers; text extracted for verbatim citation
+      kind: pdf
+    - path: /input/**/*.bib|*.md    # bibliography / notes / drafts
+      kind: text
+
+outputs:
+  - path: /app/output/draft.md
+    kind: markdown
+    required: true
+    note: four sections (background / related work / gap / contributions), [[C:key]] markers
+  - path: /app/output/evidence.jsonl
+    kind: jsonl
+    required: true
+    schema: resources/templates/evidence.schema.json
+  - path: /app/output/citations.csv
+    kind: csv
+    required: true
+    note: key,authors,year,venue,title,source_locator,claim_one_line,route,data_eval,limitation,relation,verification
+  - path: /app/output/related_work_matrix.md
+    kind: markdown
+    required: true
+  - path: /app/output/gap_chain.md
+    kind: markdown
+    required: true
+  - path: /app/output/contributions.csv
+    kind: csv
+    required: true
+  - path: /app/output/lint_report.json
+    kind: json
+    required: false
+  - path: /app/output/result.json
+    kind: json
+    required: true
+    schema: resources/reference/result_schema.json
+  - path: /app/output/change_log.md
+    kind: markdown
+    required: true
+
+limits:
+  max_text_files: 50
+  max_file_bytes: 512000
+  max_total_bytes: 2097152
+  symlinks: forbidden
+  network: none
+  determinism: identical inputs produce identical lint findings and result counts
