@@ -1,0 +1,4 @@
+cid,contribution_text,method_locator,result_locator,number,evidence_id,scope_limit
+C1,"提出在低资源条件下仍稳定的 X 训练流程",§3.2 方法,"图 2 / 表 1",,E4,"仅覆盖 n<500 的设置"
+C2,"在 D1 上把指标 Y 从 0.81 提升到 0.87",§3.3 训练细节,"表 1 第 2 行",0.87,E7,"单数据集、单随机种子"
+C3,"给出 X 在高噪声下失效的条件分析",§4.1 理论,"图 3(b)",,E9,"线性化近似下成立"
