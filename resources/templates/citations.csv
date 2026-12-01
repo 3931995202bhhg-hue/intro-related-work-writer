@@ -1,0 +1,3 @@
+key,authors,year,venue,title,source_locator,claim_one_line,route,data_eval,limitation,relation,verification
+ex2020,"Example A, Example B",2020,"Venue 2020","A method for X",paper.pdf#p.2,"在 D 上把 Y 指标提升到 0.87","R1 路线","D1 / 指标 Y / n=5","只在 n<100 时验证","本文在其基础上扩展到 n>1000","verified_from_source"
+ex2021,"Example C",2021,"Venue 2021","Revisiting X",refs.md#entry3,"指出 X 在高噪声下不稳定","R2 路线","加噪实验","未给理论解释","本文用鲁棒损失解释并修正","from_bibliography"
