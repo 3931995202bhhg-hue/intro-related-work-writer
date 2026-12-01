@@ -1,0 +1,1 @@
+{"case_id": "demo-001", "language": "zh", "audience": "領域期刊审稿人", "venue": "示例期刊", "citation_style": "numeric", "materials": ["notes.md"], "output_contract": {"sections": ["研究背景", "相关工作", "研究空白", "贡献"], "min_citations": 2, "max_words": 800}}
