@@ -1,0 +1,57 @@
+{
+ "case_id": "worked-case-rag-attribution",
+ "status": "complete",
+ "language": "zh",
+ "artifacts": {
+  "draft": "draft.md",
+  "evidence": "evidence.jsonl",
+  "citations": "citations.csv",
+  "matrix": "related_work_matrix.md",
+  "gap_chain": "gap_chain.md",
+  "contributions": "contributions.csv"
+ },
+ "sections": {
+  "background": true,
+  "contributions": true,
+  "gap": true,
+  "related_work": true
+ },
+ "citations": {
+  "total": 8,
+  "verified_from_source": 2,
+  "unverified": 0,
+  "missing_keys": []
+ },
+ "checks": {
+  "uncited_comparisons": [],
+  "untraced_numbers": [],
+  "filler_hits": [],
+  "gap_without_evidence": [],
+  "contribution_without_locator": []
+ },
+ "lint": {
+  "status": "pass",
+  "counts": {
+   "errors": 0,
+   "warnings": 0,
+   "citations": 8,
+   "draft_citation_keys": 8,
+   "evidence_rows": 12,
+   "sections": [
+    "background",
+    "contributions",
+    "gap",
+    "related_work"
+   ],
+   "contributions": 3
+  }
+ },
+ "human_review": [],
+ "uncertainty": [],
+ "limitations": [
+  "未做文献检索，仅使用 case 输入中提供的材料",
+  "未评估科学正确性，仅保证来源可回溯与引用-论断绑定",
+  "引用标记统一为 [[C:key]]，投稿前需按目标期刊样式转换"
+ ],
+ "change_log": []
+}
